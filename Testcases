@@ -1,0 +1,104 @@
+Test Case 1: Bulk selection and deletion – Employees with and without Planned Actions
+Test Steps:
+
+Open Employee Roster.
+Select multiple employees (including at least one with planned actions and at least one without).
+Click the "Delete" action.
+Expected Result:
+
+Non-planned action employees are deleted.
+For planned action employees, deletion is allowed only if business rules permit.
+Appropriate confirmation and success/error messages are shown.
+Test Case 2: Termination (Single/Final Event in Chain)
+Scenario: Employee has previous actions (Transfer, Promotion), is terminated, and has backfills and/or positions created via "New Position" link.
+
+2.1 Select only the terminated employee
+Test Steps:
+
+Select the terminated employee.
+Click "Delete".
+Expected Result:
+
+Only the terminated employee profile is deleted.
+All associated records (Transfers, Promotions) in the action chain are deleted.
+All employees/positions created as part of the Transfer/Promotion chain are deleted.
+Backfills are not deleted (the chain remains unbroken).
+Any positions created via "New Position" are deleted.
+All non-planned action employees selected are deleted.
+Test Case 3: Chain Deletion – Transfer → Promotion → Termination (E1P1 → E2P1 → E2P2 → END)
+3.1 Select any record in the chain (E1P1, E2P1, E2P2)
+Test Steps:
+
+Select any of E1P1, E2P1, or E2P2.
+Click "Delete".
+Expected Result:
+
+The entire chain (E1P1, E2P1, E2P2) is deleted.
+All related employee records and planned actions are deleted.
+Any positions created via "New Position" for these employees are deleted.
+All non-planned action employees selected are deleted.
+Test Case 4: Chain Deletion – Transfer → Promotion → Transfer → Termination (E1P1 → E2P1 → E2P2 → E3P2 → END)
+4.1 Select any record in the chain (E1P1, E2P1, E2P2, E3P2)
+Test Steps:
+
+Select any of E1P1, E2P1, E2P2, or E3P2.
+Click "Delete".
+Expected Result:
+
+The entire chain (E1P1 through E3P2) is deleted.
+All employee records and associated planned actions are deleted.
+Positions created via "New Position" for any of these are deleted.
+All non-planned action employees selected are deleted.
+Test Case 5: Mixed Selection – Chain plus Regular Employees
+Test Steps:
+
+Select a mix of employees:
+One or more from a planned action chain.
+One or more regular employees (no planned actions).
+Click "Delete".
+Expected Result:
+
+The full planned action chain is deleted if any record in the chain is selected.
+All selected regular (non-planned action) employees are deleted.
+Positions created via "New Position" for any selected employee are deleted.
+No forbidden deletions take place (e.g., protected backfills).
+Test Case 6: Validation – Attempt to Delete Non-Permissible Employees
+Test Steps:
+
+Select employees where deletion is not permissible due to business rules (e.g., active planned action that must not be deleted).
+Click "Delete".
+Expected Result:
+
+System prevents deletion for non-permissible employees and displays a clear validation message.
+Permissible employees in the selection (if any) are deleted.
+Test Case 7: UI/UX – Selection and Confirmation
+Test Steps:
+
+Select multiple employees (various types).
+Observe selection indicators, "Delete" action, and confirmation dialog.
+Expected Result:
+
+Multi-selection is intuitive and visually clear.
+"Delete" action is enabled only when at least one valid employee is selected.
+Confirmation dialog summarizes what will be deleted (chains, regular employees, etc.) and any exceptions.
+Deletion proceeds according to business rules after user confirmation.
+Test Case 8: Audit/History
+Test Steps:
+
+Perform a bulk delete of various employees (with and without planned actions).
+Check audit/history logs.
+Expected Result:
+
+Deletion actions are correctly logged, including all affected employee records and positions.
+Test Case 9: Error Handling – Partial Failures
+Test Steps:
+
+Select a mix of employees where some deletions will succeed and others will fail (due to rules).
+Click "Delete".
+Expected Result:
+
+System deletes permissible employees and provides a summary of successful and failed deletions.
+No partial/incomplete deletions within a planned action chain (all-or-nothing for the chain).
+Note:
+Adjust employee/chain IDs and scenarios as needed for your system's data and terminology.
+
